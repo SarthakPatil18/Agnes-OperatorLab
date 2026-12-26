@@ -311,6 +311,8 @@ def run_operator(
             "reduction": "numpy.sum",
             "scan": "numpy.cumsum",
             "fft": "numpy.fft.fft",
+            "fir": "numpy.convolve (mode='same')",
+            "fd": "1D central finite difference",
         }.get(binding.matrix_format, "numpy.matmul"),
     }
     chosen_baseline = binding.baseline_source if baseline_source is None else baseline_source
@@ -327,6 +329,17 @@ def run_operator(
         values = rng.standard_normal(rows).astype(dtype_np)
         epsilon = np.array(LAYER_NORM_EPS, dtype=dtype_np)
         matrices = [("Configured input", values, epsilon)]
+    elif binding.matrix_format == "fir":
+        rng = np.random.Generator(np.random.PCG64(seed))
+        dtype_np = np.dtype(dtype)
+        signal = rng.standard_normal(rows).astype(dtype_np)
+        kernel = rng.standard_normal(min(9, max(3, rows))).astype(dtype_np)
+        matrices = [("Configured input", signal, kernel)]
+    elif binding.matrix_format == "fd":
+        rng = np.random.Generator(np.random.PCG64(seed))
+        dtype_np = np.dtype(dtype)
+        values = rng.standard_normal(max(3, rows)).astype(dtype_np)
+        matrices = [("Configured input", values, np.array(0, dtype=dtype_np))]
     elif binding.matrix_format in {"reduction", "scan", "fft"}:
         rng = np.random.Generator(np.random.PCG64(seed))
         dtype_np = np.dtype(dtype)
@@ -356,7 +369,7 @@ def run_operator(
     reports: list[CaseReport] = []
     with TemporaryDirectory(prefix="operatorlab-run-") as temporary:
         root = Path(temporary)
-        if binding.matrix_format in {"vector", "layer-norm", "reduction", "scan", "fft"}:
+        if binding.matrix_format in {"vector", "layer-norm", "reduction", "scan", "fft", "fir", "fd"}:
             name, left, right = matrices[0]
             case_dir = root / "case-0"
             case_dir.mkdir()

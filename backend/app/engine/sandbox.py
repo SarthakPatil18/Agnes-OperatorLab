@@ -102,6 +102,13 @@ HARNESS = textwrap.dedent(
     def reference_fft(values, _unused):
         return np.asarray(np.fft.fft(np.asarray(values)))
 
+    def reference_fir(signal, kernel):
+        return np.asarray(np.convolve(np.asarray(signal), np.asarray(kernel), mode="same"))
+
+    def reference_fd(values, _unused):
+        arr = np.asarray(values)
+        return (arr[2:] - arr[:-2]) * 0.5
+
     def main():
         job = json.loads(Path("job.json").read_text())
         payload = np.load(job["input_path"])
@@ -126,6 +133,10 @@ HARNESS = textwrap.dedent(
                 function = reference_scan
             elif job["matrix_format"] == "fft":
                 function = reference_fft
+            elif job["matrix_format"] == "fir":
+                function = reference_fir
+            elif job["matrix_format"] == "fd":
+                function = reference_fd
             else:
                 function = reference_dense
         else:

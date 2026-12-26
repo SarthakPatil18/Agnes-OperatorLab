@@ -87,7 +87,7 @@ OPERATORS: tuple[dict[str, object], ...] = (
         "tag": "SIGNAL · FIR",
         "symbol": "∿",
         "complexity": "O(n)",
-        "executable": False,
+        "executable": True,
     },
     {
         "code": "tree-reduction",
@@ -137,7 +137,7 @@ OPERATORS: tuple[dict[str, object], ...] = (
         "tag": "STENCIL · PDE",
         "symbol": "▥",
         "complexity": "O(n)",
-        "executable": False,
+        "executable": True,
     },
     {
         "code": "laplacian-3d",

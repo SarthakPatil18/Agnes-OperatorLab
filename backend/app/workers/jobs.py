@@ -15,6 +15,8 @@ DEFAULT_CANDIDATES = {
     "tree-reduction": "import numpy as np\n\ndef tree_reduction(values, _unused=None):\n    return np.asarray(np.sum(values))\n",
     "prefix-scan": "import numpy as np\n\ndef prefix_scan(values, _unused=None):\n    return np.asarray(np.cumsum(values))\n",
     "radix-4-fft": "import numpy as np\n\ndef radix4_fft(values, _unused=None):\n    return np.asarray(np.fft.fft(values))\n",
+    "fir-convolution": "import numpy as np\n\ndef fir_convolution(signal, kernel):\n    return np.asarray(np.convolve(signal, kernel, mode='same'))\n",
+    "finite-difference": "import numpy as np\n\ndef finite_difference(values, _unused=None):\n    return (values[2:] - values[:-2]) * 0.5\n",
 }
 
 

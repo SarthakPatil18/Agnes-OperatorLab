@@ -1,3 +1,9 @@
+from app.engine.operators.finite_difference import BASELINE_SOURCE as FD_BASELINE
+from app.engine.operators.finite_difference import ENTRY_POINT as FD_ENTRY
+from app.engine.operators.finite_difference import OPERATOR_NAME as FD_NAME
+from app.engine.operators.fir_convolution import BASELINE_SOURCE as FIR_BASELINE
+from app.engine.operators.fir_convolution import ENTRY_POINT as FIR_ENTRY
+from app.engine.operators.fir_convolution import OPERATOR_NAME as FIR_NAME
 from app.engine.operators.prefix_scan import BASELINE_SOURCE as SCAN_BASELINE
 from app.engine.operators.prefix_scan import ENTRY_POINT as SCAN_ENTRY
 from app.engine.operators.prefix_scan import OPERATOR_NAME as SCAN_NAME
@@ -39,6 +45,8 @@ REGISTRY: dict[str, OperatorBinding] = {
     TREE_NAME: OperatorBinding(TREE_NAME, TREE_ENTRY, TREE_BASELINE, "reduction"),
     SCAN_NAME: OperatorBinding(SCAN_NAME, SCAN_ENTRY, SCAN_BASELINE, "scan"),
     FFT_NAME: OperatorBinding(FFT_NAME, FFT_ENTRY, FFT_BASELINE, "fft"),
+    FIR_NAME: OperatorBinding(FIR_NAME, FIR_ENTRY, FIR_BASELINE, "fir"),
+    FD_NAME: OperatorBinding(FD_NAME, FD_ENTRY, FD_BASELINE, "fd"),
 }
 
 

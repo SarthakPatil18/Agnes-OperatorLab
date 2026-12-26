@@ -81,6 +81,32 @@ def test_mcp_verify_and_benchmark_kernel_dense_and_catalog_rejection():
     assert fft.structured_content["execution_status"] == "succeeded"
     assert fft.structured_content["verification_status"] == "pass"
 
+    fir = verify_and_benchmark_kernel(
+        operator="fir-convolution",
+        candidate_source="import numpy as np\ndef fir_convolution(signal, kernel):\n    return np.asarray(np.convolve(signal, kernel, mode='same'))\n",
+        rows=32,
+        cols=32,
+        inner=32,
+        samples=1,
+        warmup=0,
+    )
+    assert fir.is_error is False
+    assert fir.structured_content["execution_status"] == "succeeded"
+    assert fir.structured_content["verification_status"] == "pass"
+
+    fd = verify_and_benchmark_kernel(
+        operator="finite-difference",
+        candidate_source="import numpy as np\ndef finite_difference(values, _unused=None):\n    return (values[2:] - values[:-2]) * 0.5\n",
+        rows=32,
+        cols=32,
+        inner=32,
+        samples=1,
+        warmup=0,
+    )
+    assert fd.is_error is False
+    assert fd.structured_content["execution_status"] == "succeeded"
+    assert fd.structured_content["verification_status"] == "pass"
+
 
 def test_mcp_legacy_tools_reject_api_url_and_use_configured_base(monkeypatch):
     import inspect
