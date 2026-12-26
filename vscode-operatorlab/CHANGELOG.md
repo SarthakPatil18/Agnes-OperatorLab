@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Added AGNES OperatorLab Activity Bar icon and Quick Actions sidebar view.
+
 ## 1.1.1
 
 - Added 128×128 AGNES OperatorLab extension icon.

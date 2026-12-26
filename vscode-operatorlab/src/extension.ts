@@ -48,6 +48,30 @@ export function activate(context: vscode.ExtensionContext) {
   const output = vscode.window.createOutputChannel('AGNES OperatorLab')
   context.subscriptions.push(output)
 
+  const sidebarActions = [
+    { label: 'Open AGNES Dashboard', command: 'operatorlab.openDashboard', icon: 'dashboard' },
+    { label: 'Analyze Current File', command: 'operatorlab.analyzeCurrentFile', icon: 'search' },
+    { label: 'Generate Candidates', command: 'operatorlab.generateCandidates', icon: 'sparkle' },
+    { label: 'Verify Candidate', command: 'operatorlab.verifyCandidate', icon: 'shield' },
+    { label: 'Compare Candidates', command: 'operatorlab.compareCandidates', icon: 'diff' },
+    { label: 'List Operators', command: 'operatorlab.listOperators', icon: 'list-unordered' },
+    { label: 'Sign In', command: 'operatorlab.signIn', icon: 'sign-in' },
+    { label: 'Sign Out', command: 'operatorlab.signOut', icon: 'sign-out' },
+  ]
+  if (typeof vscode.window.registerTreeDataProvider === 'function') {
+    context.subscriptions.push(
+      vscode.window.registerTreeDataProvider('operatorlab.actions', {
+        getTreeItem: (el: { label: string; command: string; icon: string }) => {
+          const item = new vscode.TreeItem(el.label, vscode.TreeItemCollapsibleState.None)
+          item.command = { command: el.command, title: el.label }
+          item.iconPath = new vscode.ThemeIcon(el.icon)
+          return item
+        },
+        getChildren: () => sidebarActions,
+      }),
+    )
+  }
+
   let panel: vscode.WebviewPanel | undefined
   let currentAnalysis: LocalAnalysisResult | undefined
   let currentBatch: CandidateBatchResponse | undefined
