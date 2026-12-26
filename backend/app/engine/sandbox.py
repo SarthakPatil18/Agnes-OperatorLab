@@ -260,8 +260,20 @@ def _command(workdir: Path, harness_path: Path) -> tuple[list[str], str]:
     if sys.platform != "darwin" or not os.path.exists("/usr/bin/sandbox-exec"):
         return command, "subprocess-rlimit"
     repo = Path(__file__).resolve().parents[3]
-    denied = [repo / ".env", repo / "backend" / ".env"]
-    deny_rules = "\n".join(f'(deny file-read* (literal "{path}"))' for path in denied)
+    home = Path.home()
+    denied = [
+        repo / ".env",
+        repo / "backend" / ".env",
+        home / ".ssh",
+        home / ".aws",
+        home / ".gnupg",
+        home / ".kube",
+        home / ".npmrc",
+    ]
+    deny_rules = "\n".join(
+        f'(deny file-read* (subpath "{path}"))' if path.is_dir() else f'(deny file-read* (literal "{path}"))'
+        for path in denied
+    )
     profile = workdir / "seatbelt.sb"
     # allow-default keeps the interpreter and NumPy readable. A blanket deny of
     # the home directory also denies the virtualenv, and a later allow does not

@@ -63,7 +63,7 @@ OPERATORS: tuple[dict[str, object], ...] = (
         "code": "radix-4-fft",
         "name": "Radix-4 FFT",
         "category": "Signal",
-        "summary": "Factorized fast Fourier transform",
+        "summary": "Fast Fourier transform (arbitrary N vs numpy.fft.fft)",
         "tag": "SIGNAL · O(n log n)",
         "symbol": "⌁",
         "complexity": "O(n log n)",
